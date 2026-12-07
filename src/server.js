@@ -1,7 +1,6 @@
-const app = require('./app');
+import { port } from './config/env.js';
+import app from './app.js';
 
-const PORT = 3000;
-
-app.listen(PORT, () => {
-  console.log(`Server đang chạy tại http://localhost:${PORT}`);
+app.listen(port, () => {
+  console.log(`Server đang chạy tại http://localhost:${port}`);
 });

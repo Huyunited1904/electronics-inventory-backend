@@ -6,12 +6,11 @@
   "directories": {
     "doc": "docs"
   },
-  "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-    
-  },
+"scripts": {
+  "start": "node --env-file-if-exists=.env src/server.js",
+  "dev": "node --watch --env-file-if-exists=.env src/server.js",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Huyunited1904/electronics-inventory-backend.git"
@@ -19,7 +18,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/Huyunited1904/electronics-inventory-backend/issues"
   },
