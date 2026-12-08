@@ -1,0 +1,32 @@
+{
+  "name": "electronics-inventory-backend",
+  "version": "1.0.0",
+  "description": "Backend quản lý bán hàng và tồn kho cho một cửa hàng đồ điện tử, được phát triển trong học phần **Project I — Đại học Bách khoa Hà Nội**.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huyunited1904/electronics-inventory-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Huyunited1904/electronics-inventory-backend/issues"
+  },
+  "homepage": "https://github.com/Huyunited1904/electronics-inventory-backend#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
