@@ -9,7 +9,9 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
     "dev": "node --watch --env-file-if-exists=.env src/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "db:migrate": "node --env-file-if-exists=.env node_modules/knex/bin/cli.js --knexfile knexfile.js migrate:latest",
+    "db:seed:admin": "node --env-file-if-exists=.env scripts/seed-admin.js"
   },
   "repository": {
     "type": "git",
@@ -24,7 +26,9 @@
   },
   "homepage": "https://github.com/Huyunited1904/electronics-inventory-backend#readme",
   "dependencies": {
+    "argon2": "^0.45.3",
     "express": "^5.3.0",
+    "knex": "^3.3.0",
     "mysql2": "^3.26.6"
   },
   "devDependencies": {
