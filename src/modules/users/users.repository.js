@@ -10,4 +10,18 @@ export async function findUserByEmail(email) {
   );
 
   return rows[0] ?? null;
+
+
+
+}
+export async function findUserById(id) {
+  const [rows] = await pool.execute(
+    `SELECT id, full_name, email, role, active
+     FROM users
+     WHERE id = ?
+     LIMIT 1`,
+    [id],
+  );
+
+  return rows[0] ?? null;
 }
