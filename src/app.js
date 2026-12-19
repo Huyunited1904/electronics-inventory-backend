@@ -1,4 +1,6 @@
 import express from 'express';
+
+import authRouter from './modules/auth/auth.routes.js';
 import { notFound } from './middlewares/not-found.js';
 import { errorHandler } from './middlewares/error-handler.js';
 
@@ -10,10 +12,9 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Đặt sau tất cả routes.
-app.use(notFound);
+app.use('/api/auth', authRouter);
 
-// Middleware xử lý lỗi đặt cuối cùng.
+app.use(notFound);
 app.use(errorHandler);
 
 export default app;

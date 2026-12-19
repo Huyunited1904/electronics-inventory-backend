@@ -14,7 +14,13 @@ jobs:
     name: Backend tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_USER: ci_user
+      DB_PASSWORD: ci_placeholder
+      DB_NAME: electronics_inventory_test
+      JWT_SECRET: '8b24d791c06e5f3aa74019dce8326b459df10a87e34c62b095af781e0d3c6492'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
