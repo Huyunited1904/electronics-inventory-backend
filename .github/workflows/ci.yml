@@ -14,7 +14,14 @@ jobs:
     name: Backend tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
+    env:
+       NODE_ENV: test
+       DB_HOST: 127.0.0.1
+       DB_PORT: '3306'
+       DB_USER: ci_user
+       DB_PASSWORD: ci_password
+       DB_NAME: electronics_inventory_test
+       JWT_SECRET: '8b24d791c06e5f3aa74019dce8326b459df10a87e34c62b095af781e0d3c6492'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -30,3 +37,24 @@ jobs:
 
       - name: Run tests
         run: npm test
+            - name: Run database migrations
+        run: npm run db:migrate:test
+
+      - name: Run login integration tests
+        run: npm run test:integration
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_password
+          MYSQL_DATABASE: electronics_inventory_test
+          MYSQL_USER: ci_user
+          MYSQL_PASSWORD: ci_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10

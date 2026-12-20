@@ -1,5 +1,10 @@
 import { dbConfig } from './src/config/env.js';
-
+if (
+  process.env.NODE_ENV === 'test' &&
+  dbConfig.database !== 'electronics_inventory_test'
+) {
+  throw new Error('Migration test phải dùng electronics_inventory_test.');
+}
 export default {
   client: 'mysql2',
 
