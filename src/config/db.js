@@ -3,6 +3,7 @@ import { dbConfig } from './env.js';
 
 const pool = mysql.createPool({
   ...dbConfig,
+   timezone:'Z',
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
