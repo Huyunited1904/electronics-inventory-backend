@@ -37,10 +37,10 @@ jobs:
 
       - name: Run tests
         run: npm test
-            - name: Run database migrations
+      - name: Run database migrations
         run: npm run db:migrate:test
 
-      - name: Run login integration tests
+      - name: Run integration tests
         run: npm run test:integration
 
     services:
