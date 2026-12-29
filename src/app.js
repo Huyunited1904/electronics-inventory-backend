@@ -7,6 +7,7 @@ import categoriesRouter from './modules/catalog/categories.routes.js';
 import productsRouter from './modules/catalog/products.routes.js';
 import suppliersRouter from './modules/suppliers/suppliers.routes.js';
 import purchasingRouter from './modules/purchasing/purchasing.routes.js';
+import salesRoutes from './modules/sales/sales.routes.js';
 const app = express();
 
 app.get('/api/health', (req, res) => {
@@ -20,6 +21,7 @@ app.use('/api/categories', categoriesRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/suppliers', suppliersRouter);
 app.use('/api/stock-receipts', purchasingRouter);
+app.use('/api/sales-orders', salesRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
